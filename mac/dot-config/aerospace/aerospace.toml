@@ -39,7 +39,7 @@ on-focused-monitor-changed = [
   'exec-and-forget aerospace move-mouse window-lazy-center || aerospace move-mouse monitor-lazy-center',
 ]
 
-exec-on-workspace-change = ['/bin/bash', '-c', '~/.config/aerospace/wispr-move.sh']
+# exec-on-workspace-change = ['/bin/bash', '-c', '~/.config/aerospace/wispr-move.sh']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
