@@ -52,7 +52,6 @@ if OS.mac?
   brew "postgresql@18", link: true
   brew "presenterm"
   brew "ripgrep"
-  brew "rust"
   brew "rustup"
   # CLI search and replace | Space Age seD
   brew "sad"
