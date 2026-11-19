@@ -5,7 +5,8 @@ require("lua.init_spoon_install")
 
 spoon.SpoonInstall:andUse("EmmyLua")
 
-hs.pathwatcher
+-- Keep a global reference so garbage collection does not stop the watcher.
+_G.configWatcher = hs.pathwatcher
 	.new(os.getenv("HOME") .. "/.hammerspoon/", function(files)
 		local doReload = false
 		for _, file in pairs(files) do

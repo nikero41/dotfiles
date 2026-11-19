@@ -13,7 +13,7 @@ local work_app = hs.application.get(work_app_name)
 set_work_focus(work_app ~= nil and work_app:isRunning())
 
 local watcher = hs.application.watcher
-watcher
+return watcher
 	---@param name string|nil
 	---@param eventType integer
 	.new(function(name, eventType)
