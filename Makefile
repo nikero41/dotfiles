@@ -14,7 +14,7 @@ endif
 STOW_PACKAGES := $(filter-out $(EXCLUDED_PACKAGES),$(wildcard */))
 
 .PHONY: all
-all: link setup-launchagents setup-homebrew install-packages setup-tmux setup-yazi install-node install-global-npm setup-env-vars setup-zsh
+all: setup-homebrew install-packages link setup-launchagents setup-tmux setup-yazi install-node install-global-npm setup-env-vars setup-zsh
 
 .PHONY: link
 link:
@@ -26,22 +26,22 @@ endif
 
 .PHONY: setup-launchagents
 setup-launchagents: link
-	ifeq ($(UNAME_S),Darwin)
-		@$(call log,"Setting up launch agents")
-		@launchctl bootout gui/$$(id -u)/com.snikoletopoulos.aerospace-league-focus-toggle 2>/dev/null || true
-		@launchctl bootstrap gui/$$(id -u) "$${HOME}/Library/LaunchAgents/com.snikoletopoulos.aerospace-league-focus-toggle.plist"
-	endif
+ifeq ($(UNAME_S),Darwin)
+	@$(call log,"Setting up launch agents")
+	@launchctl bootout gui/$$(id -u)/com.snikoletopoulos.aerospace-league-focus-toggle 2>/dev/null || true
+	@launchctl bootstrap gui/$$(id -u) "$${HOME}/Library/LaunchAgents/com.snikoletopoulos.aerospace-league-focus-toggle.plist"
+endif
 
 .PHONY: setup-homebrew
 setup-homebrew:
-	@if ! [ -x "$(command -v brew)" ]; then \
+	@if ! [ -x "$$(command -v brew)" ]; then \
 		$(call log,"Installing Homebrew") \
-		bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; \
+		bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; \
 	fi
 	@$(call log,"Updating Homebrew")
 	@brew update
 
-.PHONY: setup-homebrew-packages
+.PHONY: install-packages
 install-packages:
 	@$(call log,"Installing Homebrew packages")
 	@brew bundle
@@ -109,4 +109,4 @@ setup-zsh:
 setup-env-vars:
 	@$(call log,"Setting up environment variables")
 	@op inject -i ./terminal/dot-config/zsh/env.template -o ./terminal/dot-config/zsh/env.zsh
-	@make setup-zsh
+	@$(MAKE) setup-zsh
