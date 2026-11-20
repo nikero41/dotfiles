@@ -9,7 +9,7 @@ local function bootstrapSpoonInstall()
 
 	if not success then
 		hs.notify.show("Hammerspoon", "Bootstrap", "Failed to download SpoonInstall")
-		return
+		return false
 	end
 
 	local _, unzipSuccess = hs.execute(
@@ -23,15 +23,15 @@ local function bootstrapSpoonInstall()
 
 	if not unzipSuccess then
 		hs.notify.show("Hammerspoon", "Bootstrap", "Failed to uncompress SpoonInstall")
-		return
+		return false
 	end
 
 	hs.notify.show("Hammerspoon", "Bootstrap", "Finished")
+	return true
 end
 
-if hs.spoons.isInstalled("SpoonInstall") then
-	hs.loadSpoon("SpoonInstall")
-else
-	bootstrapSpoonInstall()
-	spoon.SpoonInstall:updateAllRepos()
-end
+local installed = hs.spoons.isInstalled("SpoonInstall")
+if not installed then assert(bootstrapSpoonInstall(), "Failed to bootstrap SpoonInstall") end
+
+assert(hs.loadSpoon("SpoonInstall"), "Failed to load SpoonInstall")
+if not installed then spoon.SpoonInstall:updateAllRepos() end
