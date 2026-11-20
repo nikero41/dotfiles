@@ -34,17 +34,25 @@ endif
 
 .PHONY: setup-homebrew
 setup-homebrew:
+ifeq ($(UNAME_S),Linux)
+	@$(call log,"Skipping Homebrew setup on Linux")
+else
 	@if ! [ -x "$$(command -v brew)" ]; then \
 		$(call log,"Installing Homebrew") \
 		bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; \
 	fi
 	@$(call log,"Updating Homebrew")
 	@brew update
+endif
 
 .PHONY: install-packages
 install-packages:
+ifeq ($(UNAME_S),Linux)
+	@$(call log,"Skipping Homebrew packages on Linux")
+else
 	@$(call log,"Installing Homebrew packages")
 	@brew bundle
+endif
 
 .PHONY: update
 update:
