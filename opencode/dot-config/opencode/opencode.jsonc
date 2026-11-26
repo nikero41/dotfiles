@@ -1,5 +1,6 @@
 {
 	"$schema": "https://opencode.ai/config.json",
+	"model": "opencode/gpt-6.1-sol",
 	"share": "manual",
 	"default_agent": "plan",
 	"formatter": true,
