@@ -21,9 +21,8 @@ if (($+commands[fnm])); then
 	eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 
-zinit wait"0a" lucid depth"1" for \
-	has"pnpm" atclone"./zplug.zsh; zinit creinstall -q ." atpull"%atclone" g-plane/pnpm-shell-completion \
-	blockf nocd atclone"zinit creinstall -q ." atpull"%atclone" zsh-users/zsh-completions
+zinit wait"0a" lucid depth"1" nocd for \
+	blockf atclone"zinit creinstall -q ." atpull"%atclone" zsh-users/zsh-completions
 
 zinit wait"0a" lucid as"completion" depth"1" for \
 	if"[ -s \"$HOME/.bun/_bun\" ]" is-snippet "$HOME/.bun/_bun"
