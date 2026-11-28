@@ -68,7 +68,7 @@ bind -N "Resize pane right" -r L resize-pane -R 5
 bind -n "C-\\" select-pane -l
 
 bind -N "Last agent" Tab run-shell "workmux last-agent"
-bind -N "Agent dashboard" i display-popup -h 80% -w 50% -E "workmux dashboard"
+bind -N "Agent dashboard" i display-popup -h 98% -w 90% -E "workmux dashboard"
 bind -N "Go to ready agent" o run-shell "workmux last-done"
 bind -N "Agent sidebar" a run-shell "workmux sidebar"
 
