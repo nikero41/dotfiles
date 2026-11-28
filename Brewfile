@@ -38,7 +38,6 @@ if OS.mac?
   brew "hunk"
   brew "libtool"
   brew "imagemagick"
-  brew "jenv"
   brew "jq"
   brew "lazydocker"
   brew "lazygit"

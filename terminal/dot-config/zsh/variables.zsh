@@ -43,9 +43,6 @@ export RUSTUP_HOME="${RUSTUP_HOME:=$HOME/.rustup}"
 export CARGO_HOME="${CARGO_HOME:=$HOME/.cargo}"
 export PATH="$PATH:$CARGO_HOME/bin"
 
-# jenv
-export PATH="$HOME/.jenv/bin:$PATH"
-
 # rvm
 export PATH="$PATH:$HOME/.rvm/bin"
 
