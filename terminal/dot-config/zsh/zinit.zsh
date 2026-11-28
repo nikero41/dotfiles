@@ -5,7 +5,7 @@ if [[ ! -d "$ZINIT_HOME/.git" ]]; then
 	git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME" || return 1
 fi
 
-source "${ZINIT_HOME}/zinit.zsh" || return 1
+source "${ZINIT_HOME}/zinit.zsh" || return 1 # shuck: ignore=C003
 
 ZSH_GEN_COMPLETIONS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh/generated-completions"
 if [[ -d "$ZSH_GEN_COMPLETIONS_DIR" ]]; then
@@ -42,6 +42,7 @@ zinit wait"0c" lucid depth"1" nocd for \
 	atload"_zsh_autosuggest_start" zsh-users/zsh-autosuggestions \
 	atclone"fast-theme XDG:catppuccin-mocha" atpull"%atclone" zdharma-continuum/fast-syntax-highlighting
 
+# shuck: disable=C005
 zinit wait"0c" lucid depth"1" nocd \
 	if'[[ -z $TMUX ]] && [[ "$TERM_PROGRAM" != "vscode" && "$TERM_PROGRAM" != "rex" && "$TERM_PROGRAM" != "" ]]' \
 	atload"start_tmux" \

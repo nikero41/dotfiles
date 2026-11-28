@@ -1,3 +1,4 @@
+# shuck: disable=C001
 function zvm_config() {
 	ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
 

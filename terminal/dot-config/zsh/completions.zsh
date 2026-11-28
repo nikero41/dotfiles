@@ -1,3 +1,4 @@
+# shuck: disable=C005
 # fzf-tab
 zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
 zstyle ":completion:*" menu no

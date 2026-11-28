@@ -1,5 +1,6 @@
 setopt nomatch
 
+# shuck: disable=C001
 zle_highlight=('paste:none')
 [[ -t 0 ]] && stty -ixon
 
@@ -7,7 +8,6 @@ zle_highlight=('paste:none')
 HISTSIZE=1000000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
 
 # History options
 setopt extended_history       # Write the history file in the ":start:elapsed;command" format.

@@ -1,33 +1,40 @@
 CONFIG="$HOME/.config/zsh"
 
 if [ -e "$CONFIG/env.zsh" ]; then
-  source "$CONFIG/env.zsh"
+	source "$CONFIG/env.zsh" # shuck: ignore=C003
 else
-  echo "Missing environment file: $CONFIG/env.zsh"
+	echo "Missing environment file: $CONFIG/env.zsh"
 fi
 
+# shuck: source=dot-config/zsh/init.zsh
 source "$CONFIG/init.zsh"
 for file in "$CONFIG"/*.zsh; do
-  if [[ 
-    "$file" == "$CONFIG/env.zsh" ||
-    "$file" == "$CONFIG/init.zsh" ||
-    "$file" == "$CONFIG/aliases.zsh" ||
-    "$file" == "$CONFIG/functions.zsh" ||
-    "$file" == "$CONFIG/platform.zsh" ||
-    "$file" == "$CONFIG/polish.zsh" ||
-    "$file" == "$CONFIG/keybinds.zsh" ]] \
-    ; then
-    continue
-  fi
-  source "$file"
+	if [[ 
+		"$file" == "$CONFIG/env.zsh" ||
+		"$file" == "$CONFIG/init.zsh" ||
+		"$file" == "$CONFIG/aliases.zsh" ||
+		"$file" == "$CONFIG/functions.zsh" ||
+		"$file" == "$CONFIG/platform.zsh" ||
+		"$file" == "$CONFIG/polish.zsh" ||
+		"$file" == "$CONFIG/keybinds.zsh" ]] \
+		; then
+		continue
+	fi
+	source "$file" # shuck: ignore=C002
 done
+
+# shuck: source=dot-config/zsh/platform.zsh
 source "$CONFIG/platform.zsh"
+# shuck: source=dot-config/zsh/aliases.zsh
 source "$CONFIG/aliases.zsh"
+# shuck: source=dot-config/zsh/functions.zsh
 source "$CONFIG/functions.zsh"
+# shuck: source=dot-config/zsh/keybinds.zsh
 source "$CONFIG/keybinds.zsh"
 
 if [[ -f "$HOME/.config/op/plugins.sh" ]]; then
-  source "$HOME/.config/op/plugins.sh"
+	source "$HOME/.config/op/plugins.sh" # shuck: ignore=C003
 fi
 
+# shuck: source=dot-config/zsh/polish.zsh
 source "$CONFIG/polish.zsh"
