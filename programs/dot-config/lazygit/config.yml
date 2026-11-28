@@ -25,7 +25,8 @@ gui:
     optionsTextColor:
       - "#89b4fa"
     selectedLineBgColor:
-      - "#313244"
+      # Base muted mauve: #5b4e74
+      - "#605279"
     inactiveViewSelectedLineBgColor:
       - "#6c7086"
     cherryPickedCommitFgColor:
