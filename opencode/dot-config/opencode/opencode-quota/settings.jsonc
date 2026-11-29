@@ -18,6 +18,8 @@
     "sessionTokens": "current"
   },
   "providers": {
-    "off": []
+    "off": [
+      "opencode-go"
+    ]
   }
 }
