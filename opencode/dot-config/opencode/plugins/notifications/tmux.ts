@@ -52,7 +52,7 @@ export class Mux extends Context.Service<Mux>()("Mux", {
 }
 
 const tmuxCmd = (...args: string[]) =>
-	Config.string("TMUX").pipe(
+	Config.String("TMUX").pipe(
 		Config.map(config => config.split(",")),
 		Config.map(config => config[0]),
 		Effect.flatMap(socket => exec("tmux", "-S", socket, ...args)),

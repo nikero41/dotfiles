@@ -1,5 +1,4 @@
-import { basename } from "path";
-import { Effect } from "effect";
+import { Effect, Path } from "effect";
 import notifier, { type NotificationMetadata } from "node-notifier";
 import type { SessionInfo } from "@opencode/client";
 
@@ -19,27 +18,33 @@ export function createNotification(
 	session: SessionInfo,
 	opts: NotificationOptions,
 ) {
-	return Effect.callback<
-		{ response: string; metadata: NotificationMetadata | undefined },
-		Error
-	>(resume => {
-		let message = basename(session.location.directory);
-		if (session.title) message = session.title;
-		if (opts.kind === "error") message = `${message}: ${opts.error}`;
-
-		notifier.notify(
+	return Path.Path.use(path =>
+		Effect.callback<
 			{
-				title: NOTIFICATION_TITLES[opts.kind],
-				message: sanitizeText(message),
-				sound: true,
-				wait: true,
+				response: string | undefined;
+				metadata: NotificationMetadata | undefined;
 			},
-			(error, response, metadata) => {
-				if (error) resume(Effect.fail(error));
-				else resume(Effect.succeed({ response, metadata }));
-			},
-		);
-	});
+			Error
+		>(resume => {
+			let message = path.basename(session.location.directory);
+			if (session.title) message = session.title;
+			if (opts.kind === "error") message = `${message}: ${opts.error}`;
+
+			notifier.notify(
+				{
+					title: NOTIFICATION_TITLES[opts.kind],
+					message: sanitizeText(message),
+					sound: true,
+					wait: true,
+					actions: ["Open"],
+				},
+				(error, response, metadata) => {
+					if (error) resume(Effect.fail(error));
+					else resume(Effect.succeed({ response, metadata }));
+				},
+			);
+		}),
+	);
 }
 
 const sanitizeText = (value: string) => {

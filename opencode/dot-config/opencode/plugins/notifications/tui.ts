@@ -1,3 +1,4 @@
+import { NodeServices } from "@effect/platform-node";
 import { Plugin } from "@opencode/plugin/tui";
 import { Effect, Layer, ManagedRuntime, MutableHashMap, Option } from "effect";
 import type { Session } from "@opencode/schema";
@@ -10,10 +11,10 @@ import { Mux, type MuxPane } from "./tmux.js";
 export default Plugin.define({
 	id: "nikero.notifications.cli",
 	setup(context) {
-		context.ui.toast.show({ message: "CLI plugin loaded", variant: "success" });
 		if (process.platform !== "darwin") return;
 
 		const layers = Layer.mergeAll(
+			NodeServices.layer,
 			Terminal.layer,
 			Mux.layer,
 			EventSuppress.layer,
