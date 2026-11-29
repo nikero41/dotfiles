@@ -21,6 +21,7 @@ set -g @smart-splits_resize_right_key ""
 # Resurrect
 set -g @plugin "tmux-plugins/tmux-resurrect"
 set -g @resurrect-capture-pane-contents "on"
+set -g @resurrect-pane-contents-area "visible"
 set -g @resurrect-processes "false"
 set -g @resurrect-save "S"
 

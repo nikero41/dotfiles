@@ -1,5 +1,5 @@
 set -g @status-separator "#[bg=default,fg=${COLOR_MUTED},none]│"
-set -g @is-git-repo "#{==:#(cd #{pane_current_path} && git rev-parse --is-inside-work-tree 2>/dev/null),true}"
+set -g @is-git-repo "#{==:#(git -C #{q:pane_current_path} rev-parse --is-inside-work-tree 2>/dev/null),true}"
 set -g @is-command "#{&&:#{!=:#{pane_current_command},zsh},#{!=:#{pane_current_command},bash}}"
 
 set -g @status-session "\
@@ -15,7 +15,7 @@ set -g @status-git "\
 #[range=user|git]\
 #{?#{E:@is-git-repo},\
  #{E:@status-separator} \
-#[bg=default#,fg=#{@thm_green}] #{=/20/~:#(cd #{pane_current_path} && git symbolic-ref --short HEAD || echo HEAD)}\
+#[bg=default#,fg=#{@thm_green}] #{=/20/~:#(git -C #{q:pane_current_path} symbolic-ref --short HEAD 2>/dev/null || echo HEAD)}\
 }#[range=left]"
 
 set -g @status-command "\
