@@ -67,6 +67,7 @@ const base = defineConfig({
 		"unicorn/no-negated-condition": "off",
 		"unicorn/no-array-callback-reference": "off",
 		"unicorn/max-nested-calls": "off",
+		"unicorn/throw-new-error": "off",
 
 		"import/no-cycle": "error",
 		"import/group-exports": "off",
@@ -167,5 +168,10 @@ export default defineConfig({
 		builtin: true,
 		node: true,
 	},
-	ignorePatterns: [".*", "node_modules"],
+	ignorePatterns: [
+		".*",
+		"node_modules",
+		"plugins/workmux-status/**",
+		"plugins/worktrunk.ts",
+	],
 });

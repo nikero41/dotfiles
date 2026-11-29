@@ -1,15 +1,16 @@
 {
+  "type": "module",
   "scripts": {
     "lint": "oxlint",
     "fmt": "oxfmt"
   },
   "dependencies": {
+    "@effect/platform-node": "4.1.0",
     "@opencode/plugin": "^2.4.2",
-    "effect": "^4.1.7",
-    "node-notifier": "^10.0.1"
+    "effect": "4.1.0",
+    "node-notifier": "^12.1.0"
   },
   "devDependencies": {
-    "@types/node-notifier": "^8.0.5",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
