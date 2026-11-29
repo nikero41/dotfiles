@@ -5,6 +5,7 @@
 	"default_agent": "plan",
 	"formatter": true,
 	"lsp": true,
+	"experimental": { "todo": true },
 	"permissions": [
 		{ "action": "read", "resource": "*", "effect": "allow" },
 		{ "action": "glob", "resource": "*", "effect": "allow" },

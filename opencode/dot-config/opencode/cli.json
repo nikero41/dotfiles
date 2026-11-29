@@ -37,6 +37,5 @@
 	},
 	"prompt": { "paste": "compact" },
 	"leader": { "timeout": 3000 },
-	"terminal": { "title": true, "copy": "select" },
-	"experimental": { "todo": true }
+	"terminal": { "title": true, "copy": "select" }
 }
