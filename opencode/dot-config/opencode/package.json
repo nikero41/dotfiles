@@ -4,15 +4,15 @@
     "fmt": "oxfmt"
   },
   "dependencies": {
-    "@opencode/plugin": "^2.0.23",
-    "effect": "4.0.0-rc.112",
+    "@opencode/plugin": "^2.4.2",
+    "effect": "^4.1.7",
     "node-notifier": "^10.0.1"
   },
   "devDependencies": {
     "@types/node-notifier": "^8.0.5",
-    "oxfmt": "^0.71.0",
-    "oxlint": "^1.86.0",
-    "oxlint-tsgolint": "^7.0.2003",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2"
   },
   "allowScripts": {
