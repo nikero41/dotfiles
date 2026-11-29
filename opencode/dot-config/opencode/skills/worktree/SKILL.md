@@ -52,6 +52,7 @@ manual implementation steps.
 flag through to the skill invocation in the prompt.
 
 Example prompt:
+
 ```
 [Task description here]
 
