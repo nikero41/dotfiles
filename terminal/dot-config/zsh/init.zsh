@@ -11,7 +11,6 @@ SAVEHIST=$HISTSIZE
 
 # History options
 setopt extended_history       # Write the history file in the ":start:elapsed;command" format.
-setopt inc_append_history     # Write to the history file immediately, not when the shell exits.
 setopt share_history          # Share history between all sessions.
 setopt hist_expire_dups_first # Expire duplicate entries first when trimming history.
 setopt hist_ignore_dups       # Don't record an entry that was just recorded again.
