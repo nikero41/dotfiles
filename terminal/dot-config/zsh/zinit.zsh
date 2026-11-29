@@ -36,7 +36,7 @@ zinit wait"0b" lucid depth"1" nocd for \
 	has"wt" atload"_evalcache wt config shell init zsh" zdharma-continuum/null \
 	has"workmux" atload"_evalcache workmux completions zsh" zdharma-continuum/null
 
-zinit wait"0c" lucid depth"1" nocd for \
+zinit wait"0c" lucid depth"1" nocd light-mode for \
 	hlissner/zsh-autopair \
 	zsh-users/zsh-history-substring-search \
 	atload"_zsh_autosuggest_start" zsh-users/zsh-autosuggestions \
