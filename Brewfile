@@ -45,6 +45,7 @@ if OS.mac?
   brew "lua"
   brew "luarocks"
   brew "mas"
+  brew "ollama", start_service: true, restart_service: :changed
   brew "dekit"
   brew "python@3.14"
   brew "pipx"
