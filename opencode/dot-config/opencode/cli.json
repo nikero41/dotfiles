@@ -25,7 +25,7 @@
 	},
 	"tabs": {
 		"mode": "on",
-		"layout": "horizontal",
+		"layout": "vertical",
 		"indicators": "status",
 		"scope": "cwd"
 	},
