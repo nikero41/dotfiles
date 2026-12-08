@@ -22,7 +22,6 @@ cleanup = true
 notify_end = "always"
 # bashit_branch = "stable"
 # only = ["system", "emacs"]
-# no_self_update = false
 # log_filters = ["topgrade::command=debug", "warn"]
 # show_distribution_summary = true
 # nix_handler = "autodetect"
