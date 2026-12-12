@@ -29,11 +29,6 @@
 #
 # More examples can be found here:
 #  https://developer.1password.com/docs/ssh/agent/config
-[[ssh-keys]]
-vault = "Developer"
 
 [[ssh-keys]]
-vault = "Dokploy"
-
-[[ssh-keys]]
-vault = "ESN"
+account = "77OHY63XHBH33EUMQROFBZ67HM"
