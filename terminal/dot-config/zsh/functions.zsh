@@ -100,7 +100,7 @@ generate_zsh_completions() {
 	local -A generators=(
 		delta "delta --generate-completion zsh"
 		op "op completion zsh"
-		opencode "opencode completion"
+		opencode "opencode --completions zsh"
 		ngrok "ngrok completion"
 		spotify_player "spotify_player generate zsh"
 		docker "docker completion zsh"
