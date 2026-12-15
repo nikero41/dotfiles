@@ -104,7 +104,6 @@ if OS.mac?
   cask "tableplus"
   cask "todoist-app"
   cask "visual-studio-code"
-  cask "wezterm"
   cask "zen"
   cask "zulu@17"
   mas "Amphetamine", id: 937984704
