@@ -9,7 +9,7 @@ fi
 # shuck: source=dot-config/zsh/init.zsh
 source "$CONFIG/init.zsh"
 for file in "$CONFIG"/*.zsh; do
-	if [[ 
+	if [[
 		"$file" == "$CONFIG/env.zsh" ||
 		"$file" == "$CONFIG/init.zsh" ||
 		"$file" == "$CONFIG/aliases.zsh" ||
